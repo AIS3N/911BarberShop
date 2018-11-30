@@ -1,0 +1,18 @@
+{% extends "header.html" %}
+{% load static %}
+{% load scheduletags i18n %}
+
+{% block body %}
+{% include "schedule/_dialogs.html" %}
+<div class="row main" id="register_main">
+  <div class="main-login main-center2" style="width: 70%">
+      {% if user.is_authenticated %}
+      {% prevnext "month_calendar" calendar period "F Y"%}
+      <a href="{% url "month_calendar" calendar.slug %}">
+      {% trans "Ce Mois" %}
+      </a>
+    {% month_table calendar period "regular" %}
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

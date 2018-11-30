@@ -1,0 +1,110 @@
+{% extends "header.html" %}
+{% load static %}
+{% block body %}
+		<!-- ==== HEADERWRAP ==== -->
+	    <div id="headerwrap" id="home" name="home">
+			<header class="clearfix"><br />
+	  		 		<p><img src='{%static "/img/logo3.png"%}' alt="" title=""/></p>
+	  		 		<p style="font-family: college;">911 BarberShop</p>
+	  		</header>
+	    </div><!-- /headerwrap -->
+
+		<!-- ==== GREYWRAP ==== -->
+		<div id="greywrap">
+			<div class="row">
+				<div class="col-lg callout">
+					<span class="icon icon-location"></span>
+					<h2>Où nous trouver ?</h2>
+					<p>194 Avenue Aristide Briand <br />Les Pavillons sous Bois <br />93320</p>
+				</div><!-- col-lg-4 -->
+
+			</div><!-- row -->
+		</div><!-- greywrap -->
+
+    <section class="gallery">
+  		<div class="container">
+  			<section class="info">
+  				<div class="title">
+  					<h2>Les Locaux</h2>
+  				</div>
+  			</section>
+
+  			<div class="media">
+  				<section>
+  					<a href="#">
+  						<img src='{% static "/img/img1.jpg" %}' alt="" title=""/>
+  					</a>
+  				</section>
+
+  				<section>
+  					<div class="hhalf">
+  						<a href="#">
+  							<img src='{% static "/img/img2.jpg" %}' alt="" title=""/>
+  						</a>
+  					</div>
+  					<div class="hhalf">
+  						<a href="#">
+  							<img src='{% static "/img/img3.jpg" %}' alt="" title=""/>
+  						</a>
+  					</div>
+  				</section>
+
+  				<section>
+  					<div class="hhalf">
+  						<a href="#">
+  							<img src='{% static "/img/img4.jpg" %}' alt="" title=""/>
+  						</a>
+  					</div>
+  					<div class="hhalf">
+  						<a href="#">
+  							<img src='{% static "/img/img5.jpg" %}' alt="" title=""/>
+  						</a>
+  					</div>
+  				</section>
+  			</div>
+  		</div>
+  	</section><!--  end gallery  -->
+
+		<!-- ==== SECTION DIVIDER1 -->
+		<section class="section-divider textdivider divider1">
+			<div class="container">
+			</div><!-- container -->
+		</section><!-- section -->
+
+
+		<!-- ==== SERVICES ==== -->
+		<div class="container" id="services" name="services">
+			<br>
+			<br>
+
+			<div class="row">
+        <h1 class="centered">Nos Services</h1>
+				<hr>
+				<br>
+				<div class="col-lg-offset-2 col-lg-8">
+					<img class="img-responsive" src='{% static "/img/services2.jpg"%}' alt="">
+				</div><!-- col -->
+			</div><!-- row -->
+		</div><!-- container -->
+
+		<div class="container" id="contact" name="contact">
+			<div class="row">
+			<br>
+				<!--<h1 class="centered">Pour nous contacter</h1>-->
+				<hr>
+				<div class="centered" id="contact_us">
+					<h3>Contact Information</h3>
+					<p><span class="icon icon-home"></span> 194 Avenue Aristide Briand  93320<br/>
+						<span class="icon icon-phone"></span> 01 75 47 52 10<br/>
+						<span class="icon icon-envelop"></span> 911babershopgoodlife@gmail.com</a> <br/>
+						<span class="icon icon-instagram"></span> <a href="https://www.instagram.com/goodlife911barbershop/"> @goodlife911barbershop </a> <br/>
+						<span class="icon icon-facebook"></span> <a href="https://www.facebook.com/goodlife911"> 911 BarberShop </a> <br/>
+            <span class="fa fa-snapchat"></span>911 BarberShop </a> <br/>
+					</p>
+				</div><!-- col -->
+
+			</div><!-- row -->
+
+		</div><!-- container -->
+
+{%endblock%}

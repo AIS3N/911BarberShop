@@ -1,0 +1,104 @@
+{% extends "header.html" %}
+{% load static %}
+{% block body %}
+			<div class="row main" id="register_main">
+<div class="main-login main-center">
+    {% if user.is_authenticated %}
+					<form class="form-horizontal" method="post" action="">  {% csrf_token %}
+						{% for item in form3 %}
+						<div class="form-group">
+							<label for="name" class="cols-sm-2 control-label">{{item.label}}</label>
+							<div class="cols-sm-10">
+								{% if item.errors %}
+								{{ item.errors}}
+								{% endif %}
+								{% if item.label == "Service" %}
+								<div class="dropdown input-group">
+									<span class="input-group-addon"><i class="fa fa-envelope fa" aria-hidden="true"></i></span>
+									<button class="dropdown-toggle" type="button" id="menu1" data-toggle="dropdown">Selectionner
+							    </button>
+										 <ul class="dropdown-menu" role="menu" aria-labelledby="menu1">
+											 {{ item }}
+										</ul>
+								</div>
+								{% else %}
+								<!-- <div class='input-group date' id='datetimepicker1'>
+                    <input type='text' class="form-control" />
+                    <span class="input-group-addon">
+                        <span class="glyphicon glyphicon-calendar"></span>
+                    </span>
+                </div> -->
+								<div class='input-group date' id='datetimepicker1'>
+									{{ item }}
+									<span class="input-group-addon">
+										<span class="glyphicon glyphicon-calendar"></span>
+								</span>
+								</div>
+								{% endif %}
+							</div>
+						</div>
+						{% endfor %}
+						<div class="form-group ">
+							<button type="submit" class="btn btn-primary btn-lg btn-block login-button">Réserver</button>
+						</div>
+					</form>
+          {% else %}
+          <p>Pour faire une réservation, il faut  <a id="login">se connecter </b></a>. Pas de compte ? <br/> <a href="{% url 'register' %}"><b>Inscris toi !</b></a></p>
+          {% endif %}
+				</div>
+			</div>
+
+			<script type="text/javascript">
+
+		var array = ["2018-03-09","2013-03-15","2013-03-16"]
+		var reservList = '{{all_reserv_list}}'
+		reservList = reservList.replace(/&quot;/g, '"')
+		reservList = reservList.replace(/&#39;/g, '')
+		reservList = reservList.replace(/u/g, '')
+		reservList = reservList.substring(1);
+		reservList = reservList.substring(0, reservList.length - 1);
+		reservList = (new Function("return [" + reservList + "];")());
+		// var teste = moment("2018-12-05 13:00")
+		// console.log(teste);
+		var disable_moment = [];
+		//console.log(moment(reservList[0][0]));
+		for(var i = 0; i < reservList.length; i++)
+		{
+			reservList[i][0] = moment(reservList[i][0]);
+			reservList[i][1] = moment(reservList[i][1]);
+			//disable_moment[i] = '['+ moment(reservList[i][0]) +',' + moment(reservList[i][1]) + '],'
+			//console.log(reservList[i]);
+	 	}
+		console.log(reservList);
+		$(function () {
+        $('#datetimepicker1').datetimepicker({
+							format: 'YYYY-MM-DD HH:mm',
+        			locale: 'fr',
+							daysOfWeekDisabled: [1],
+							stepping: 5,
+							disabledHours: [0, 1, 2, 3, 4, 5, 6, 7, 8, 21, 22, 23, 24],
+							disabledTimeIntervals: reservList
+        });
+    });
+
+		// Désactive horaires off
+
+	//	$('.form_datetime').datetimepicker('setHoursDisabled', [0, 1, 2, 3, 4, 5, 6, 7, 8, 21, 22, 23]);
+	//	$(".form_datetime").datetimepicker('update', new Date())
+
+
+		// Chevron datetimepicker
+
+		$('.next').find("i").removeClass('glyphicon icon-arrow-right')
+		$('.next').find("i").addClass('glyphicon glyphicon-chevron-right')
+
+		$('.prev').find("i").removeClass('glyphicon icon-arrow-left')
+		$('.prev').find("i").addClass('glyphicon glyphicon-chevron-left')
+
+		//
+
+		$(document).on('click', '.dropdown-menu', function (e) {
+  e.stopPropagation();
+});
+		</script>
+{% endblock %}

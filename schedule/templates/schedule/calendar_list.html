@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block head_title %}{% trans "Available Calendars" %}{% endblock %}
+{% block body %}
+<h2>{% trans "Available Calendars" %}</h2>
+<ul>
+{% for cal in object_list %}
+<li><b>{{ cal }}</b> :
+  <a href="{% url "compact_calendar" cal.slug %}">{% trans "Petit Mois" %}</a> --
+  <a href="{% url "month_calendar" cal.slug %}">{% trans "1 Mois" %}</a> --
+  <a href="{% url "tri_month_calendar" cal.slug %}">{% trans "3 Mois" %}</a> --
+  <a href="{% url "year_calendar" cal.slug %}">{% trans "Cette année" %}</a> --
+  <a href="{% url "week_calendar" cal.slug %}">{% trans "Hebdomadaire" %}</a> --
+  <a href="{% url "day_calendar" cal.slug %}">{% trans "Journalier" %}</a> --
+  <a href="{% url "upcoming_events_feed" cal.id %}">{% trans "Remplir" %}</a></li><br>
+{% endfor %}
+</ul>
+{% endblock %}

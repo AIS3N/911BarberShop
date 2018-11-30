@@ -1,0 +1,55 @@
+{% extends "header.html" %}
+{% load static %}
+{% block body %}
+			<div class="row main" id="register_main">
+<div class="main-login main-center">
+					<form class="form-horizontal" method="post" action="">  {% csrf_token %}
+						{% for item in form2 %}
+						{% if item.name == "email" %}
+						<div class="form-group">
+							<label for="name" class="cols-sm-2 control-label">{{item.label}}</label>
+							<div class="cols-sm-10">
+								{% if item.errors %}
+								{{ item.errors}}
+								{% endif %}
+								<div class="input-group">
+									<span class="input-group-addon"><i class="fa fa-envelope fa" aria-hidden="true"></i></span>
+									{{ item }}
+								</div>
+							</div>
+						</div>
+						{% elif item.name == "password" or item.name == "password2" %}
+						<div class="form-group">
+							<label for="name" class="cols-sm-2 control-label">{{item.label}}</label>
+							<div class="cols-sm-10">
+								{% if item.errors %}
+								{{ item.errors}}
+								{% endif %}
+								<div class="input-group">
+									<span class="input-group-addon"><i class="fa fa-lock fa" aria-hidden="true"></i></span>
+									{{ item }}
+								</div>
+							</div>
+						</div>
+						{% else %}
+						<div class="form-group">
+							<label for="name" class="cols-sm-2 control-label">{{item.label}}</label>
+							<div class="cols-sm-10">
+								{% if item.errors %}
+								{{ item.errors}}
+								{% endif %}
+								<div class="input-group">
+									<span class="input-group-addon"><i class="fa fa-user fa" aria-hidden="true"></i></span>
+									{{ item }}
+								</div>
+							</div>
+						</div>
+						{% endif %}
+						{% endfor %}
+						<div class="form-group ">
+							<button type="submit" class="btn btn-primary btn-lg btn-block login-button">S'inscrire</button>
+						</div>
+					</form>
+				</div>
+			</div>
+{% endblock %}
