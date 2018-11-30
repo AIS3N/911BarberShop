@@ -90,7 +90,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'barbershop',
         'USER': 'root',
-        'PASSWORD': 'demi1509',
+        'PASSWORD': '',
         'HOST': 'localhost',
     }
 }
