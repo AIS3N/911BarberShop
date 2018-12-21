@@ -21,6 +21,13 @@
 											 {{ item }}
 										</ul>
 								</div>
+								{% elif item.label == "Nom"%}
+								<div class='input-group date'>
+									{{ item }}
+									<span class="input-group-addon">
+										<span class="glyphicon glyphicon-calendar"></span>
+									</span>
+								</div>
 								{% else %}
 								<div class='input-group date' id='datetimepicker1'>
 									{{ item }}

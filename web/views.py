@@ -4,6 +4,7 @@ from __future__ import unicode_literals
 from django.shortcuts import render
 from .forms import *
 import datetime
+import time
 from django.contrib.auth.models import User
 from django.contrib import auth
 from django.contrib.auth import authenticate, logout
@@ -39,7 +40,8 @@ def register(request):
                 user.first_name = form2.cleaned_data["name"]
                 user.last_name = form2.cleaned_data["surname"]
                 user.save()
-                calendar = Calendar(name='planning', slug=datetime.datetime.now().strftime("%s"))
+                slug_ = int(time.time())
+                calendar = Calendar(name='planning', slug=str(slug_))
                 calendar.save()
                 calendar.create_relation(user)
                 return redirect(index)

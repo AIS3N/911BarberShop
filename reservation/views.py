@@ -42,7 +42,7 @@ def client(request):
     for elem in all_reserv_list:
         print elem
     form3 = ReservationForm(request.POST or None)
-    admin = User.objects.get(username="demirel.sc@gmail.com")
+    admin = User.objects.get(username="test5@test.com")
     calendar_admin = Calendar.objects.get_calendar_for_object(admin)
     all_events = Event.objects.filter(calendar_id=7)
     data_event = {}
@@ -112,11 +112,17 @@ def client(request):
 @user_passes_test(user_is_admin, login_url='/')
 def admin_reservation(request):
     all_reserv = Event.objects.all()
-    all_reserv_list = []
+    w = Event.objects.all().count()
+    all_reserv_list = [[0 for x in range(2)] for y in range(w)]
+    #datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
+    # for item in all_reserv:
+    #     all_reserv_list.append('[moment("'+str(item.start)[:16]+'"), moment("'+str(item.end)[:16]+'")]')
+    i = 0
     for item in all_reserv:
-        all_reserv_list.append("["+str(item.start)+","+str(item.end)+",]")
-    for elem in all_reserv_list:
-        print elem
+        all_reserv_list[i][0] = '"'+str(item.start)[:16]+'"'
+        all_reserv_list[i][1] = '"'+str(item.end)[:16]+'"'
+        i += 1
+
     form4 = AdminReservationForm(request.POST or None)
     if form4.is_valid():
             user_name = form4.cleaned_data['user_name']
