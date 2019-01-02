@@ -43,6 +43,9 @@
 							<button type="submit" class="btn btn-primary btn-lg btn-block login-button">Réserver</button>
 						</div>
 					</form>
+					{% if avalaible == False %}
+					<p><strong style="color: red;">Période non disponible, veuillez choisir un autre créneau horaire</strong></p>
+					{% endif %}
           {% else %}
           <p>Pour faire une réservation, il faut  <a id="login">se connecter </b></a>. Pas de compte ? <br/> <a href="{% url 'register' %}"><b>Inscris toi !</b></a></p>
           {% endif %}

@@ -62,46 +62,55 @@ def client(request):
             end_time = start_time + datetime.timedelta(minutes = int(time_final))
             calendar = Calendar.objects.get_calendar_for_object(user)
             user_name = user.first_name + " " + user.last_name
-            data = {
-                'title' : user_name,
-                'description' : service_final[3:],
-                'start' : start_time,
-                'end' : end_time
-            }
+            day_event = Event.objects.filter(start__contains=datetime.date(start_time.year, start_time.month, start_time.day))
+            avalaible = True
+            for item in day_event:
+                print item.start
+                if start_time >= item.start and start_time < item.end:
+                    avalaible = False
+                elif end_time > item.start and end_time <= item.end:
+                    avalaible = False
+            if avalaible == True:
+                data = {
+                    'title' : user_name,
+                    'description' : service_final[3:],
+                    'start' : start_time,
+                    'end' : end_time
+                }
 
-            #Récupération de l'heure, on soustrait 9 pour avoir la position sur les 12
-            start_hour = start_time.hour - 9
+                #Récupération de l'heure, on soustrait 9 pour avoir la position sur les 12
+                start_hour = start_time.hour - 9
 
-            #On multiplie par 12 pour avoir la plage dans laquelle se trouve l'heure (9H = 1 à 12 / 18H = 108 à 120 etc)
-            start_hour = start_hour * 12
+                #On multiplie par 12 pour avoir la plage dans laquelle se trouve l'heure (9H = 1 à 12 / 18H = 108 à 120 etc)
+                start_hour = start_hour * 12
 
-            #On recupère la minute et on divise par 5 car dans chaque jour il y a 12 fois 5min
-            start_minute = start_time.minute / 5
+                #On recupère la minute et on divise par 5 car dans chaque jour il y a 12 fois 5min
+                start_minute = start_time.minute / 5
 
-            #On additionne les 2 pour avoir la key (111 = 18H15 car 18H=108 et 15MIN/5 =3, 108 + 3 + 111)
-            key1 = start_hour + start_minute
+                #On additionne les 2 pour avoir la key (111 = 18H15 car 18H=108 et 15MIN/5 =3, 108 + 3 + 111)
+                key1 = start_hour + start_minute
 
-            #Même chose pour la date de fin
-            end_hour = end_time.hour - 9
-            end_hour = end_hour * 12
-            end_minute = end_time.minute / 5
-            key2 = end_hour + end_minute
+                #Même chose pour la date de fin
+                end_hour = end_time.hour - 9
+                end_hour = end_hour * 12
+                end_minute = end_time.minute / 5
+                key2 = end_hour + end_minute
 
-            #On boucle de la date de début jusqu'a la date de fin et on stocke les key dans la bdd
-            while (key1 < key2):
-                A = Available(key=key1)
-                A.save()
-                key1 += 1
+                #On boucle de la date de début jusqu'a la date de fin et on stocke les key dans la bdd
+                while (key1 < key2):
+                    A = Available(key=key1)
+                    A.save()
+                    key1 += 1
 
-            event = Event(**data)
-            event_admin = Event(**data)
-            event.save()
-            event_admin.save()
-            calendar_admin.events.add(event_admin)
-            calendar.events.add(event)
-            Timestamp(name = user_name, service = service_final[3:], start_time = time.mktime(start_time.timetuple()), end_time = time.mktime(end_time.timetuple())).save()
-            #Event(start=start_time, end=end_time, creator_id=user.id, calendar_id=user.id, description=service_final[3:], title=service_final[3:]).save()
-            #Reservation(name = user, service = service_final[3:], start_time = start_time, end_time = end_time).save()
+                event = Event(**data)
+                event_admin = Event(**data)
+                event.save()
+                event_admin.save()
+                calendar_admin.events.add(event_admin)
+                calendar.events.add(event)
+                Timestamp(name = user_name, service = service_final[3:], start_time = time.mktime(start_time.timetuple()), end_time = time.mktime(end_time.timetuple())).save()
+                #Event(start=start_time, end=end_time, creator_id=user.id, calendar_id=user.id, description=service_final[3:], title=service_final[3:]).save()
+                #Reservation(name = user, service = service_final[3:], start_time = start_time, end_time = end_time).save()
     else:
         error_reservation = True
     all_reserv = Event.objects.all()
@@ -136,17 +145,26 @@ def admin_reservation(request):
             start_time = form4.cleaned_data['date']
             end_time = start_time + datetime.timedelta(minutes = int(time_final))
             calendar_admin = Calendar.objects.get_calendar_for_object(request.user)
-            data = {
-                'title' : user_name,
-                'description' : service_final[3:],
-                'start' : start_time,
-                'end' : end_time
-            }
-            event = Event(**data)
-            event.save()
-            calendar_admin.events.add(event)
-            Timestamp(name = user_name, service = service_final[3:], start_time = time.mktime(start_time.timetuple()), end_time = time.mktime(end_time.timetuple())).save()            #Event(start=start_time, end=end_time, creator_id=user.id, calendar_id=user.id, description=service_final[3:], title=service_final[3:]).save()
-            #Reservation(name = user_name, service = service_final[3:], start_time = start_time, end_time = end_time).save()
+            day_event = Event.objects.filter(start__contains=datetime.date(start_time.year, start_time.month, start_time.day))
+            avalaible = True
+            for item in day_event:
+                print item.start
+                if start_time >= item.start and start_time < item.end:
+                    avalaible = False
+                elif end_time > item.start and end_time <= item.end:
+                    avalaible = False
+            if avalaible == True:
+                data = {
+                    'title' : user_name,
+                    'description' : service_final[3:],
+                    'start' : start_time,
+                    'end' : end_time
+                }
+                event = Event(**data)
+                event.save()
+                calendar_admin.events.add(event)
+                Timestamp(name = user_name, service = service_final[3:], start_time = time.mktime(start_time.timetuple()), end_time = time.mktime(end_time.timetuple())).save()            #Event(start=start_time, end=end_time, creator_id=user.id, calendar_id=user.id, description=service_final[3:], title=service_final[3:]).save()
+                #Reservation(name = user_name, service = service_final[3:], start_time = start_time, end_time = end_time).save()
     else:
         error_reservation = True
     context = locals()
