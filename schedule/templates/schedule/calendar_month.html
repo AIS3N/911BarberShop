@@ -5,7 +5,7 @@
 {% block body %}
 {% include "schedule/_dialogs.html" %}
 <div class="row main" id="register_main">
-  <div class="main-login main-center2" style="width: 70%">
+  <div class="main-login main-center2" style="width: 70%; overflow-x: scroll;">
       {% if user.is_authenticated %}
       {% prevnext "month_calendar" calendar period "F Y"%}
       <a href="{% url "month_calendar" calendar.slug %}">
